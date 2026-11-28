@@ -1,89 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Job Career India | Jobs, Admit Cards & Results</title>
 <style>
-:root{--navy:#102c50;--blue:#1769aa;--light:#f3f7fb;--ink:#182638;--muted:#637286}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--ink)}
-header{background:var(--navy);color:white;padding:22px max(5%,calc((100% - 1100px)/2))}
-header h1{margin:0;font-size:26px}header p{margin:7px 0 0;color:#d5e5f5}
-nav{background:#0b2039;padding:12px max(5%,calc((100% - 1100px)/2));display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-main{max-width:1100px;margin:28px auto;padding:0 18px}
-.hero{background:white;border-radius:14px;padding:26px;box-shadow:0 4px 18px #102c5010}
-.hero h2{margin:0 0 8px;font-size:25px}.hero p{color:var(--muted);margin:0 0 18px}
-input,select,button{font:inherit;padding:12px;border:1px solid #ccd6e2;border-radius:8px}
-#search{width:100%;max-width:520px}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0}
-.cat{background:white;border:1px solid #e1e8f0;border-radius:10px;padding:17px;text-align:center;font-weight:bold}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 14px}
-.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.job{background:white;padding:18px;border-radius:12px;border:1px solid #e3eaf2}
-.job h3{margin:0 0 8px;font-size:17px}.job p{margin:6px 0;color:var(--muted);font-size:14px}
-.tag{display:inline-block;background:#e9f3ff;color:#14558c;border-radius:20px;padding:5px 9px;font-size:12px;margin-bottom:9px}
-.job a{display:inline-block;margin-top:10px;background:var(--blue);color:white;text-decoration:none;padding:9px 13px;border-radius:7px;font-size:13px}
-.notice{background:#fff8e8;border:1px solid #f2d99d;border-radius:10px;padding:13px;color:#72551a;font-size:13px;margin-top:20px}
-.admin{background:white;border-radius:12px;padding:20px;margin-top:28px}
-.admin form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.admin button{background:var(--navy);color:white;border:0;cursor:pointer}
-footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
-@media(max-width:600px){header h1{font-size:22px}.hero h2{font-size:21px}.section-title{align-items:flex-start;flex-direction:column}}
-</style>
-</head>
+:root{--navy:#102b4e;--blue:#1769aa;--bg:#f4f7fb;--ink:#17283d;--muted:#63748a;--line:#e2e9f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+.top{background:#0b1e35;color:#d8e7f7;padding:9px;text-align:center;font-size:12px}
+header{background:var(--navy);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:22px;margin:0}header p{font-size:12px;color:#c4d7ec;margin:5px 0 0}
+nav{background:white;padding:0 5%;display:flex;gap:22px;overflow:auto;border-bottom:1px solid var(--line)}
+nav a{padding:15px 0;text-decoration:none;color:#40536b;font-size:13px;font-weight:bold;white-space:nowrap}
+main{max-width:1120px;margin:25px auto;padding:0 17px}
+.hero{background:linear-gradient(120deg,#102b4e,#1769aa);color:white;border-radius:17px;padding:28px;display:flex;justify-content:space-between;align-items:center}
+.hero h2{font-size:29px;margin:0 0 10px}.hero p{color:#d7e8f8;font-size:14px}
+.search{display:flex;background:white;padding:5px;border-radius:9px;max-width:620px}.search input{border:0;flex:1;min-width:0;padding:11px}.search button{background:#f0a92f;border:0;padding:0 18px;border-radius:7px;font-weight:bold}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.quick a,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;text-decoration:none}
+.quick a{font-weight:bold;font-size:14px}.quick span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:16px}.panel{margin-bottom:15px}
+h3{font-size:17px;margin:0 0 12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.tab{border:1px solid var(--line);background:white;border-radius:18px;padding:8px 12px;cursor:pointer;font-size:12px}
+.tab.active{background:var(--navy);color:white}
+.job{border:1px solid var(--line);border-radius:10px;padding:14px;margin:9px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.job h4{margin:7px 0;font-size:15px}.pill{background:#eaf4ff;color:#14558c;border-radius:20px;padding:5px 9px;font-size:10px}
+.meta{font-size:11px;color:var(--muted);line-height:1.8}.job a{background:var(--blue);color:white;padding:9px 11px;border-radius:7px;text-decoration:none;font-size:11px;white-space:nowrap}
+.side a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:#31506f;font-size:13px}
+.notice{font-size:11px;color:#76591b;background:#fff8e8;border:1px solid #f0dfb7;border-radius:10px;padding:12px;line-height:1.5;margin:15px 0}
+.admin{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin-top:18px}.admin p{font-size:12px;color:var(--muted);line-height:1.5}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}input,select{padding:11px;border:1px solid #d4deea;border-radius:8px;min-width:0}form button{background:var(--navy);color:white;border:0;border-radius:8px;padding:11px}
+footer{background:#0b1e35;color:#c3d5e8;text-align:center;padding:25px;font-size:12px;margin-top:28px}
+@media(max-width:720px){.hero{padding:21px}.hero h2{font-size:23px}.quick{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}header>div:last-child{display:none}}
+@media(max-width:440px){.job{align-items:flex-start;flex-direction:column}form{grid-template-columns:1fr}}
+</style></head>
 <body>
-<header><h1>JOB CAREER INDIA</h1><p>Your Future • Your Career</p></header>
-<nav>
-<a href="#latest">Latest Jobs</a><a href="#admit">Admit Cards</a><a href="#results">Results</a><a href="#admin">Admin: Add Job</a>
-</nav>
-<main>
-<section class="hero">
-<h2>Find your next opportunity</h2>
-<p>Government jobs, private jobs, admit cards and exam results — all in one place.</p>
-<input id="search" type="search" placeholder="Search jobs by title, department or qualification..." oninput="renderJobs()">
-</section>
-<section class="categories">
-<div class="cat">🚆 Railway</div><div class="cat">📋 SSC</div><div class="cat">🏦 Banking</div><div class="cat">🪖 Defence</div><div class="cat">🎓 Teaching</div><div class="cat">💼 Private Jobs</div>
-</section>
-<div class="section-title" id="latest"><h2>Latest Job Updates</h2><select id="filter" onchange="renderJobs()"><option value="All">All categories</option><option>Railway</option><option>SSC</option><option>Banking</option><option>Defence</option><option>Teaching</option><option>Private</option></select></div>
-<div class="jobs" id="jobs"></div>
-<div class="notice">Demo website: the sample cards below are examples, not live vacancies. Verify every vacancy, deadline and eligibility on the official recruitment website before applying.</div>
-<section class="admin" id="admin">
-<h2>Add a job update</h2><p style="color:#637286;font-size:14px">This starter version saves entries in this browser only. It does not publish them to other visitors.</p>
-<form id="jobForm">
-<input id="title" placeholder="Job title" required>
-<input id="dept" placeholder="Department / organisation" required>
-<select id="category"><option>Railway</option><option>SSC</option><option>Banking</option><option>Defence</option><option>Teaching</option><option>Private</option></select>
-<input id="qualification" placeholder="Qualification">
-<input id="lastDate" placeholder="Last date (e.g. 30 Dec 2026)">
-<input id="link" type="url" placeholder="Official notification URL (https://...)" required>
-<button type="submit">Add job</button>
-</form>
-</section>
-</main>
-<footer>© 2026 Job Career India • Always verify details on official websites.</footer>
+<div class="top">Welcome to Job Career India — Your career information hub</div>
+<header><div><h1>🧭 JOB CAREER INDIA</h1><p>Your Future • Your Career</p></div><div style="font-size:12px">GOVERNMENT JOBS · ADMIT CARDS · RESULTS</div></header>
+<nav><a href="#home">Home</a><a href="#jobs">Latest Jobs</a><a href="#admit">Admit Cards</a><a href="#results">Results</a><a href="#admin">Admin</a></nav>
+<main id="home">
+<section class="hero"><div><h2>Find the right job.<br>Build your future.</h2><p>Explore job notifications, admit cards and exam results in one place.</p><div class="search"><input id="search" placeholder="Search job, department or qualification..." oninput="render()"><button onclick="render()">Search</button></div></div><div style="font-size:80px">🎓</div></section>
+<section class="quick"><a href="#jobs">💼 Latest Jobs<span>Recruitment updates</span></a><a href="#admit">🎫 Admit Cards<span>Exam hall tickets</span></a><a href="#results">📊 Results<span>Exam score updates</span></a><a href="#admin">🛠️ Admin<span>Manage demo entries</span></a></section>
+<div class="layout"><div>
+<section class="panel" id="jobs"><h3>Latest Job Notifications</h3><div class="tabs"><button class="tab active" data-cat="All" onclick="filter(this)">All Jobs</button><button class="tab" data-cat="Railway" onclick="filter(this)">Railway</button><button class="tab" data-cat="SSC" onclick="filter(this)">SSC</button><button class="tab" data-cat="Banking" onclick="filter(this)">Banking</button><button class="tab" data-cat="Defence" onclick="filter(this)">Defence</button></div><div id="jobList"></div></section>
+<section class="panel" id="admit"><h3>Admit Cards</h3><p class="meta">Check official recruitment portals for release dates and download instructions.</p><a href="https://ssc.gov.in/" target="_blank">SSC official website ↗</a><a href="https://www.rrbcdg.gov.in/" target="_blank">Railway Recruitment Board ↗</a></section>
+<section class="panel" id="results"><h3>Exam Results</h3><p class="meta">Verify results and merit lists on the official exam portals.</p><a href="https://upsc.gov.in/" target="_blank">UPSC official website ↗</a><a href="https://www.ibps.in/" target="_blank">IBPS official website ↗</a></section>
+</div><aside class="side"><section class="panel"><h3>Popular Categories</h3><a href="#jobs" onclick="pick('Railway')">🚆 Railway Jobs</a><a href="#jobs" onclick="pick('SSC')">📋 SSC Jobs</a><a href="#jobs" onclick="pick('Banking')">🏦 Banking Jobs</a><a href="#jobs" onclick="pick('Defence')">🪖 Defence Jobs</a><a href="#jobs" onclick="pick('Teaching')">🎓 Teaching Jobs</a></section><section class="panel"><h3>Official Career Links</h3><a href="https://upsc.gov.in/" target="_blank">UPSC ↗</a><a href="https://ssc.gov.in/" target="_blank">SSC ↗</a><a href="https://www.rrbcdg.gov.in/" target="_blank">RRB ↗</a><a href="https://www.ibps.in/" target="_blank">IBPS ↗</a><a href="https://joinindianarmy.nic.in/" target="_blank">Indian Army ↗</a></section></aside></div>
+<div class="notice">Important: This independent website is not affiliated with any government department. Sample job cards are demonstrations, not live vacancies. Always verify eligibility, dates and application details on the official notification.</div>
+<section class="admin" id="admin"><details><summary><b>Admin: Add a Job (local demo)</b></summary><p>This demo form saves entries only in this browser. It is not a secure login and updates are not shared with other visitors. A secure admin account and shared database must be connected separately.</p><form id="form"><input id="title" placeholder="Job title" required><input id="dept" placeholder="Department / organisation" required><select id="category"><option>Railway</option><option>SSC</option><option>Banking</option><option>Defence</option><option>Teaching</option><option>Private</option></select><input id="qualification" placeholder="Qualification"><input id="lastDate" placeholder="Last date"><input id="link" type="url" placeholder="Official URL (https://...)" required><button type="submit">Add Job</button></form></details></section>
+</main><footer>© 2026 Job Career India · Verify information with official sources before applying.</footer>
 <script>
-const demoJobs=[
-{title:"Example Railway Recruitment",dept:"Indian Railways (sample)",category:"Railway",qualification:"See official notification",lastDate:"Check official site",link:"https://www.rrbcdg.gov.in/"},
-{title:"Example SSC Vacancy",dept:"Staff Selection Commission (sample)",category:"SSC",qualification:"See official notification",lastDate:"Check official site",link:"https://ssc.gov.in/"},
-{title:"Example Bank Recruitment",dept:"IBPS (sample)",category:"Banking",qualification:"See official notification",lastDate:"Check official site",link:"https://www.ibps.in/"},
-{title:"Example Defence Opportunity",dept:"Join Indian Army (sample)",category:"Defence",qualification:"See official notification",lastDate:"Check official site",link:"https://joinindianarmy.nic.in/"}
-];
-function getJobs(){try{return [...demoJobs,...JSON.parse(localStorage.getItem("myJobs")||"[]")]}catch(e){return demoJobs}}
-function renderJobs(){
- const q=document.getElementById("search").value.toLowerCase(), f=document.getElementById("filter").value;
- const items=getJobs().filter(j=>(f==="All"||j.category===f)&&[j.title,j.dept,j.qualification,j.category].join(" ").toLowerCase().includes(q));
- document.getElementById("jobs").innerHTML=items.length?items.map(j=>`<article class="job"><span class="tag">${j.category}</span><h3>${escapeHtml(j.title)}</h3><p><b>Organisation:</b> ${escapeHtml(j.dept)}</p><p><b>Qualification:</b> ${escapeHtml(j.qualification||"See notification")}</p><p><b>Last date:</b> ${escapeHtml(j.lastDate||"Check official site")}</p><a href="${safeUrl(j.link)}" target="_blank" rel="noopener">Official website ↗</a></article>`).join(""):"<p>No matching jobs found.</p>";
-}
-function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function safeUrl(s){try{const u=new URL(s);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch(e){return "#"}}
-document.getElementById("jobForm").addEventListener("submit",e=>{
- e.preventDefault();
- const j={title:title.value,dept:dept.value,category:category.value,qualification:qualification.value,lastDate:lastDate.value,link:link.value};
- const old=JSON.parse(localStorage.getItem("myJobs")||"[]");old.unshift(j);localStorage.setItem("myJobs",JSON.stringify(old));
- e.target.reset();renderJobs();alert("Job added in this browser!");
-});
-renderJobs();
-</script>
-</body></html>
+const samples=[
+{title:"Sample Railway Recruitment Notice",dept:"Railway Recruitment Board (sample)",category:"Railway",qualification:"As per official notification",lastDate:"Check official notice",link:"https://www.rrbcdg.gov.in/"},
+{title:"Sample SSC Recruitment Notice",dept:"Staff Selection Commission (sample)",category:"SSC",qualification:"As per official notification",lastDate:"Check official notice",link:"https://ssc.gov.in/"},
+{title:"Sample Banking Recruitment Notice",dept:"IBPS (sample)",category:"Banking",qualification:"As per official notification",lastDate:"Check official notice",link:"https://www.ibps.in/"},
+{title:"Sample Defence Recruitment Notice",dept:"Indian Army (sample)",category:"Defence",qualification:"As per official notification",lastDate:"Check official notice",link:"https://joinindianarmy.nic.in/"}];let active="All";
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function all(){try{return [...samples,...JSON.parse(localStorage.getItem("jciJobs")||"[]")]}catch(e){return samples}}
+function render(){let q=document.getElementById("search").value.toLowerCase();let rows=all().filter(j=>(active==="All"||j.category===active)&&[j.title,j.dept,j.category,j.qualification].join(" ").toLowerCase().includes(q));document.getElementById("jobList").innerHTML=rows.length?rows.map(j=>`<article class="job"><div><span class="pill">${esc(j.category)}</span><h4>${esc(j.title)}</h4><div class="meta">🏢 ${esc(j.dept)} · 🎓 ${esc(j.qualification)}<br>📅 Last date: ${esc(j.lastDate)}</div></div><a href="${safe(j.link)}" target="_blank" rel="noopener">Official Link ↗</a></article>`).join(""):"<p>No matching updates found.</p>"}
+function safe(s){try{let u=new URL(s);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch(e){return "#"}}
+function filter(b){active=b.dataset.cat;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()}
+function pick(c){active=c;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.cat===c));render()}
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();let arr=JSON.parse(localStorage.getItem("jciJobs")||"[]");arr.unshift({title:title.value,dept:dept.value,category:category.value,qualification:qualification.value,lastDate:lastDate.value,link:link.value});localStorage.setItem("jciJobs",JSON.stringify(arr));e.target.reset();render();alert("Saved in this browser only; not published for other visitors.");});render();
+</script></body></html>
