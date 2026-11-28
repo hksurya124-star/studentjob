@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Career India | Jobs, Admit Cards & Results</title>
+<style>
+:root{--navy:#102c50;--blue:#1769aa;--light:#f3f7fb;--ink:#182638;--muted:#637286}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px max(5%,calc((100% - 1100px)/2))}
+header h1{margin:0;font-size:26px}header p{margin:7px 0 0;color:#d5e5f5}
+nav{background:#0b2039;padding:12px max(5%,calc((100% - 1100px)/2));display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:28px auto;padding:0 18px}
+.hero{background:white;border-radius:14px;padding:26px;box-shadow:0 4px 18px #102c5010}
+.hero h2{margin:0 0 8px;font-size:25px}.hero p{color:var(--muted);margin:0 0 18px}
+input,select,button{font:inherit;padding:12px;border:1px solid #ccd6e2;border-radius:8px}
+#search{width:100%;max-width:520px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0}
+.cat{background:white;border:1px solid #e1e8f0;border-radius:10px;padding:17px;text-align:center;font-weight:bold}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 14px}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.job{background:white;padding:18px;border-radius:12px;border:1px solid #e3eaf2}
+.job h3{margin:0 0 8px;font-size:17px}.job p{margin:6px 0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;background:#e9f3ff;color:#14558c;border-radius:20px;padding:5px 9px;font-size:12px;margin-bottom:9px}
+.job a{display:inline-block;margin-top:10px;background:var(--blue);color:white;text-decoration:none;padding:9px 13px;border-radius:7px;font-size:13px}
+.notice{background:#fff8e8;border:1px solid #f2d99d;border-radius:10px;padding:13px;color:#72551a;font-size:13px;margin-top:20px}
+.admin{background:white;border-radius:12px;padding:20px;margin-top:28px}
+.admin form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.admin button{background:var(--navy);color:white;border:0;cursor:pointer}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+@media(max-width:600px){header h1{font-size:22px}.hero h2{font-size:21px}.section-title{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><h1>JOB CAREER INDIA</h1><p>Your Future • Your Career</p></header>
+<nav>
+<a href="#latest">Latest Jobs</a><a href="#admit">Admit Cards</a><a href="#results">Results</a><a href="#admin">Admin: Add Job</a>
+</nav>
+<main>
+<section class="hero">
+<h2>Find your next opportunity</h2>
+<p>Government jobs, private jobs, admit cards and exam results — all in one place.</p>
+<input id="search" type="search" placeholder="Search jobs by title, department or qualification..." oninput="renderJobs()">
+</section>
+<section class="categories">
+<div class="cat">🚆 Railway</div><div class="cat">📋 SSC</div><div class="cat">🏦 Banking</div><div class="cat">🪖 Defence</div><div class="cat">🎓 Teaching</div><div class="cat">💼 Private Jobs</div>
+</section>
+<div class="section-title" id="latest"><h2>Latest Job Updates</h2><select id="filter" onchange="renderJobs()"><option value="All">All categories</option><option>Railway</option><option>SSC</option><option>Banking</option><option>Defence</option><option>Teaching</option><option>Private</option></select></div>
+<div class="jobs" id="jobs"></div>
+<div class="notice">Demo website: the sample cards below are examples, not live vacancies. Verify every vacancy, deadline and eligibility on the official recruitment website before applying.</div>
+<section class="admin" id="admin">
+<h2>Add a job update</h2><p style="color:#637286;font-size:14px">This starter version saves entries in this browser only. It does not publish them to other visitors.</p>
+<form id="jobForm">
+<input id="title" placeholder="Job title" required>
+<input id="dept" placeholder="Department / organisation" required>
+<select id="category"><option>Railway</option><option>SSC</option><option>Banking</option><option>Defence</option><option>Teaching</option><option>Private</option></select>
+<input id="qualification" placeholder="Qualification">
+<input id="lastDate" placeholder="Last date (e.g. 30 Dec 2026)">
+<input id="link" type="url" placeholder="Official notification URL (https://...)" required>
+<button type="submit">Add job</button>
+</form>
+</section>
+</main>
+<footer>© 2026 Job Career India • Always verify details on official websites.</footer>
+<script>
+const demoJobs=[
+{title:"Example Railway Recruitment",dept:"Indian Railways (sample)",category:"Railway",qualification:"See official notification",lastDate:"Check official site",link:"https://www.rrbcdg.gov.in/"},
+{title:"Example SSC Vacancy",dept:"Staff Selection Commission (sample)",category:"SSC",qualification:"See official notification",lastDate:"Check official site",link:"https://ssc.gov.in/"},
+{title:"Example Bank Recruitment",dept:"IBPS (sample)",category:"Banking",qualification:"See official notification",lastDate:"Check official site",link:"https://www.ibps.in/"},
+{title:"Example Defence Opportunity",dept:"Join Indian Army (sample)",category:"Defence",qualification:"See official notification",lastDate:"Check official site",link:"https://joinindianarmy.nic.in/"}
+];
+function getJobs(){try{return [...demoJobs,...JSON.parse(localStorage.getItem("myJobs")||"[]")]}catch(e){return demoJobs}}
+function renderJobs(){
+ const q=document.getElementById("search").value.toLowerCase(), f=document.getElementById("filter").value;
+ const items=getJobs().filter(j=>(f==="All"||j.category===f)&&[j.title,j.dept,j.qualification,j.category].join(" ").toLowerCase().includes(q));
+ document.getElementById("jobs").innerHTML=items.length?items.map(j=>`<article class="job"><span class="tag">${j.category}</span><h3>${escapeHtml(j.title)}</h3><p><b>Organisation:</b> ${escapeHtml(j.dept)}</p><p><b>Qualification:</b> ${escapeHtml(j.qualification||"See notification")}</p><p><b>Last date:</b> ${escapeHtml(j.lastDate||"Check official site")}</p><a href="${safeUrl(j.link)}" target="_blank" rel="noopener">Official website ↗</a></article>`).join(""):"<p>No matching jobs found.</p>";
+}
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeUrl(s){try{const u=new URL(s);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch(e){return "#"}}
+document.getElementById("jobForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const j={title:title.value,dept:dept.value,category:category.value,qualification:qualification.value,lastDate:lastDate.value,link:link.value};
+ const old=JSON.parse(localStorage.getItem("myJobs")||"[]");old.unshift(j);localStorage.setItem("myJobs",JSON.stringify(old));
+ e.target.reset();renderJobs();alert("Job added in this browser!");
+});
+renderJobs();
+</script>
+</body></html>
